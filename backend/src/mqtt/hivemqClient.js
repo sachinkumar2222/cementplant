@@ -379,12 +379,23 @@ function evaluateKilnTempThreshold() {
 
 function setAutomaticState(item_id, command) {
   if (store.get(item_id)?.value === command) return;
-  if (!sendDirectCommand(item_id, command)) return;
+
+  const sentCloud = sendDirectCommand(item_id, command, "auto");
+  let sentLocal = false;
+  try {
+    const mqttClient = require("./mqttClient");
+    if (mqttClient && typeof mqttClient.sendDirectCommand === "function" && mqttClient.isConnected()) {
+      sentLocal = mqttClient.sendDirectCommand(item_id, command, "auto");
+    }
+  } catch (_) {}
+
+  if (!sentCloud && !sentLocal) return;
+
   const updated = store.setValue(item_id, command, "on/off");
   if (onUpdateCallback) onUpdateCallback(item_id, updated);
 }
 
-function sendDirectCommand(item_id, command) {
+function sendDirectCommand(item_id, command, mode = "auto") {
   const item = findItem(item_id);
   if (!item || !client || !client.connected) return false;
   const wireCommand = ACTUATOR_LOGIC_INVERTED ? invertOnOff(command) : command;
@@ -393,6 +404,7 @@ function sendDirectCommand(item_id, command) {
       type: "actuator",
       actuator: item.id,
       command: wireCommand,
+      mode,
     }));
     return true;
   } catch (e) {
@@ -625,5 +637,5 @@ module.exports = {
   publishResumeAuto, publishTarget,
   publishDemoReset, publishStop, publishDemoRate,
   publishOtaCommand, publishRebootCommand,
-  evaluateKilnTempThreshold,
+  evaluateKilnTempThreshold, sendDirectCommand,
 };
