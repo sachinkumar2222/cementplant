@@ -114,6 +114,13 @@
     .card-value-row {
       margin-top: 10px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-value-group {
+      display: flex;
       align-items: baseline;
       gap: 4px;
     }
@@ -133,6 +140,38 @@
       opacity: 0.85;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
+
+    .empty-tray-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.15s ease;
+    }
+
+    .empty-tray-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .empty-tray-btn:active {
+      transform: scale(0.96);
+    }
+
+    .empty-tray-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
   </style>
   <link rel="stylesheet" href="/css/custom-cards.css" />
 </head>
@@ -144,8 +183,13 @@
         <span class="card-title" id="title">CLAY HOPPER</span>
       </div>
       <div class="card-value-row">
-        <span class="card-value" id="val">--</span>
-        <span class="card-unit">g</span>
+        <div class="card-value-group">
+          <span class="card-value" id="val">--</span>
+          <span class="card-unit">g</span>
+        </div>
+        <button class="empty-tray-btn" id="emptyTrayBtn" onclick="emptyTray()">
+          ↺ Empty Tray
+        </button>
       </div>
     </div>
   </div>
@@ -172,6 +216,31 @@
     const cardEl = document.getElementById("card");
     const titleEl = document.getElementById("title");
     const valEl = document.getElementById("val");
+    const emptyTrayBtn = document.getElementById("emptyTrayBtn");
+
+    async function emptyTray() {
+      emptyTrayBtn.disabled = true;
+      emptyTrayBtn.textContent = "Emptying…";
+      try {
+        const res = await fetch(`${API_BASE}/api/item/${itemId}/reset`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        });
+        if (!res.ok) throw new Error("Failed");
+        emptyTrayBtn.textContent = "Emptied ✓";
+        setTimeout(() => {
+          emptyTrayBtn.textContent = "↺ Empty Tray";
+          emptyTrayBtn.disabled = false;
+        }, 2000);
+      } catch (err) {
+        console.error(err);
+        emptyTrayBtn.textContent = "Failed";
+        setTimeout(() => {
+          emptyTrayBtn.textContent = "↺ Empty Tray";
+          emptyTrayBtn.disabled = false;
+        }, 2000);
+      }
+    }
 
     // Apply material title & style
     titleEl.textContent = DISPLAY_TITLES[itemId] || `${itemId.toUpperCase()} HOPPER`;
