@@ -85,7 +85,7 @@ export default function KilnAutoTriggerCard({ items }) {
           </div>
 
           <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5 leading-snug">
-            Automatically rotates Kiln Motor when temp ≥ <strong className="text-orange-600 dark:text-orange-400 font-semibold">35.0°C</strong> and automatically stops rotation when temp falls below <strong className="text-orange-600 dark:text-orange-400 font-semibold">35.0°C</strong>.
+            Automatically rotates Kiln Motor &amp; turns OFF Kiln Heater when temp ≥ <strong className="text-orange-600 dark:text-orange-400 font-semibold">35.0°C</strong>, and stops rotation when temp falls below <strong className="text-orange-600 dark:text-orange-400 font-semibold">35.0°C</strong>.
           </p>
         </div>
       </div>

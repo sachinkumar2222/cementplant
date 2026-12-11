@@ -188,11 +188,20 @@ router.post("/kiln/auto-trigger", (req, res) => {
     wsServer.broadcast("klin_auto_temp_trigger", updated);
   } catch (_) {}
 
-  // Immediate evaluation when auto-trigger is toggled
+  // Immediate action if enabled and temperature reading exists
   const rawTemp = store.get("klin_dht_temp")?.value ?? null;
   if (isEnabled && rawTemp !== null && !isNaN(rawTemp)) {
     const tNum = Number(rawTemp);
-    console.log(`[KILN TRIGGER ON] Temp is ${tNum}°C (${tNum >= 35 ? ">= 35°C -> starting" : "< 35°C -> stopping"} kiln motor)`);
+    if (tNum >= 35) {
+      console.log(`[KILN TRIGGER ON] Temp is ${tNum}°C >= 35°C -> Starting kiln motor & turning heater OFF!`);
+      publishCommandToAvailableBrokers("klin", "on");
+      publishCommandToAvailableBrokers("klin_heater", "off");
+    } else {
+      console.log(`[KILN TRIGGER ON] Temp is ${tNum}°C < 35°C -> Stopping kiln motor rotation.`);
+      publishCommandToAvailableBrokers("klin", "off");
+    }
+    store.setValue("klin_manual_override", false, "");
+    store.setValue("klin_heater_manual_override", false, "");
   }
 
   mqttClient.evaluateKilnTempThreshold();

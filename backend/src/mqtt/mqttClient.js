@@ -356,6 +356,10 @@ function evaluateKilnTempThreshold() {
         console.log(`[KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 35°C -> Starting kiln motor (klin ON)!`);
         setAutomaticState("klin", "on");
       }
+      if (store.get("klin_heater")?.value !== "off") {
+        console.log(`[KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 35°C -> Turning kiln heater OFF!`);
+        setAutomaticState("klin_heater", "off");
+      }
     } else {
       if (store.get("klin")?.value !== "off") {
         console.log(`[KILN AUTO-CONTROL] Kiln temp ${tempNum}°C < 35°C -> Stopping kiln motor rotation (klin OFF)!`);
@@ -372,23 +376,13 @@ function evaluateKilnTempThreshold() {
 
 function setAutomaticState(item_id, command) {
   if (store.get(item_id)?.value === command) return;
-
-  const sentLocal = sendDirectCommand(item_id, command, "auto");
-  let sentCloud = false;
-  try {
-    const hivemqClient = require("./hivemqClient");
-    if (hivemqClient && typeof hivemqClient.sendDirectCommand === "function" && hivemqClient.isConnected()) {
-      sentCloud = hivemqClient.sendDirectCommand(item_id, command, "auto");
-    }
-  } catch (_) {}
-
-  if (!sentLocal && !sentCloud) return;
+  if (!sendDirectCommand(item_id, command)) return;
 
   const updated = store.setValue(item_id, command, "on/off");
   if (onUpdateCallback) onUpdateCallback(item_id, updated);
 }
 
-function sendDirectCommand(item_id, command, mode = "auto") {
+function sendDirectCommand(item_id, command) {
   const item = findItem(item_id);
   if (!item || !client || !client.connected) return false;
   const wireCommand = ACTUATOR_LOGIC_INVERTED ? invertOnOff(command) : command;
@@ -397,7 +391,6 @@ function sendDirectCommand(item_id, command, mode = "auto") {
       type: "actuator",
       actuator: item.id,
       command: wireCommand,
-      mode,
     }));
     return true;
   } catch (e) {
@@ -673,5 +666,5 @@ function publishRebootCommand(target) {
 module.exports = {
   connect, isConnected, publishCommand, publishMasterCommand,
   publishResumeAuto, publishTarget, publishDemoReset, publishStop, publishDemoRate,
-  publishOtaCommand, publishRebootCommand, evaluateKilnTempThreshold, sendDirectCommand,
+  publishOtaCommand, publishRebootCommand, evaluateKilnTempThreshold,
 };
