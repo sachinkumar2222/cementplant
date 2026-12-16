@@ -3,9 +3,9 @@ import { API_BASE } from "../config.js";
 
 const HOPPER_THEMES = {
   gypsum: {
-    bg: "bg-gradient-to-br from-blue-500 to-blue-600",
-    shadow: "shadow-blue-500/20",
-    btnBg: "bg-white text-blue-700 hover:bg-blue-50 dark:bg-slate-900 dark:text-blue-300 dark:hover:bg-slate-800",
+    bg: "bg-gradient-to-br from-orange-500 to-orange-600",
+    shadow: "shadow-orange-500/20",
+    btnBg: "bg-white text-orange-700 hover:bg-orange-50 dark:bg-slate-900 dark:text-orange-300 dark:hover:bg-slate-800",
   },
   clay: {
     bg: "bg-gradient-to-br from-purple-500 to-purple-600",

@@ -6,11 +6,11 @@ const HOPPER_THEMES = {
   gypsum: {
     label: "Gypsum",
     bgStyle: {
-      background: "rgba(30, 64, 175, 0.30)",
-      border: "1px solid rgba(147, 197, 253, 0.45)",
-      boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.35), inset 0 0 20px rgba(59, 130, 246, 0.2)",
+      background: "rgba(194, 65, 12, 0.30)",
+      border: "1px solid rgba(251, 146, 60, 0.45)",
+      boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.35), inset 0 0 20px rgba(249, 115, 22, 0.2)",
     },
-    titleColor: "text-blue-300",
+    titleColor: "text-orange-300",
   },
   clay: {
     label: "Clay",
