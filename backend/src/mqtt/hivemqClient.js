@@ -345,14 +345,21 @@ function evaluateKilnTempThreshold() {
   const tempNum = Number(rawTemp);
   const isBelowSetpoint = tempNum < 35;
   const isAtOrAbove35 = tempNum >= 35;
+  const isAtOrAbove33 = tempNum >= 33;
 
   // Kiln Heater & Heat Blower (paused when Master Switch override is active)
   if (!store.isMasterOverrideActive()) {
     const heaterOverride = store.get("klin_heater_manual_override")?.value === true;
     if (!heaterOverride) {
       setAutomaticState("klin_heater", isBelowSetpoint ? "on" : "off");
-      setAutomaticState("heat_blower", isBelowSetpoint ? "on" : "off");
+      setAutomaticState("heat_blower", isAtOrAbove33 ? "off" : "on");
     }
+  }
+
+  // Cooler (heat_blower) auto-off when temperature reaches >= 33°C (like heater at >= 35°C)
+  if (isAtOrAbove33 && store.get("heat_blower")?.value !== "off") {
+    console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 33°C -> Turning Cooler (heat_blower) OFF!`);
+    setAutomaticState("heat_blower", "off");
   }
 
   // Kiln Motor Auto-Start & Auto-Stop Control (Dedicated switch in dashboard)
