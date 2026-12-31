@@ -343,8 +343,7 @@ function evaluateKilnTempThreshold() {
   if (rawTemp === null || rawTemp === undefined || isNaN(rawTemp)) return;
 
   const tempNum = Number(rawTemp);
-  const isBelowSetpoint = tempNum < 35;
-  const isAtOrAbove35 = tempNum >= 35;
+  const isBelowSetpoint = tempNum < 33;
   const isAtOrAbove33 = tempNum >= 33;
 
   // Kiln Heater & Heat Blower (paused when Master Switch override is active)
@@ -356,7 +355,7 @@ function evaluateKilnTempThreshold() {
     }
   }
 
-  // Cooler (heat_blower) auto-off when temperature reaches >= 33°C (like heater at >= 35°C)
+  // Cooler (heat_blower) auto-off when temperature reaches >= 33°C
   if (isAtOrAbove33 && store.get("heat_blower")?.value !== "off") {
     console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 33°C -> Turning Cooler (heat_blower) OFF!`);
     setAutomaticState("heat_blower", "off");
@@ -365,18 +364,18 @@ function evaluateKilnTempThreshold() {
   // Kiln Motor Auto-Start & Auto-Stop Control (Dedicated switch in dashboard)
   // Runs whenever enabled by the operator, never blocked by Master Switch!
   if (store.isKilnAutoTempStartEnabled()) {
-    if (isAtOrAbove35) {
+    if (isAtOrAbove33) {
       if (store.get("klin")?.value !== "on") {
-        console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 35°C -> Starting kiln motor (klin ON)!`);
+        console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 33°C -> Starting kiln motor (klin ON)!`);
         setAutomaticState("klin", "on");
       }
       if (store.get("klin_heater")?.value !== "off") {
-        console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 35°C -> Turning kiln heater OFF!`);
+        console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C reached/exceeded 33°C -> Turning kiln heater OFF!`);
         setAutomaticState("klin_heater", "off");
       }
     } else {
       if (store.get("klin")?.value !== "off") {
-        console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C < 35°C -> Stopping kiln motor rotation (klin OFF)!`);
+        console.log(`[HiveMQ KILN AUTO-CONTROL] Kiln temp ${tempNum}°C < 33°C -> Stopping kiln motor rotation (klin OFF)!`);
         setAutomaticState("klin", "off");
       }
     }

@@ -12,7 +12,7 @@ export default function KilnAutoTriggerCard({ items }) {
 
   const rawTemp = items?.klin_dht_temp?.value;
   const currentTemp = rawTemp !== null && rawTemp !== undefined && !isNaN(rawTemp) ? Number(rawTemp) : null;
-  const isAtOrAbove35 = currentTemp !== null && currentTemp >= 35.0;
+  const isAtOrAbove33 = currentTemp !== null && currentTemp >= 33.0;
   const kilnMotorOn = items?.klin?.value === "on";
 
   async function toggleTrigger() {
@@ -54,27 +54,27 @@ export default function KilnAutoTriggerCard({ items }) {
         <div className="flex flex-col min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="text-slate-900 dark:text-white font-extrabold text-xs sm:text-sm tracking-wide flex items-center gap-1.5">
-              <span>KILN 35°C AUTO-ROTATION (START ≥35°C / STOP &lt;35°C)</span>
+              <span>KILN 33°C AUTO-ROTATION (START ≥33°C / STOP &lt;33°C)</span>
             </h3>
 
             {/* Status Pill */}
             {enabled ? (
-              isAtOrAbove35 ? (
+              isAtOrAbove33 ? (
                 kilnMotorOn ? (
                   <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    ≥35°C REACHED — MOTOR ROTATING (ON)
+                    ≥33°C REACHED — MOTOR ROTATING (ON)
                   </span>
                 ) : (
                   <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
-                    ≥35°C REACHED — STARTING MOTOR...
+                    ≥33°C REACHED — STARTING MOTOR...
                   </span>
                 )
               ) : (
                 <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/30 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                  &lt;35°C (COOL) — MOTOR STOPPED (OFF)
+                  &lt;33°C (COOL) — MOTOR STOPPED (OFF)
                 </span>
               )
             ) : (
@@ -85,7 +85,7 @@ export default function KilnAutoTriggerCard({ items }) {
           </div>
 
           <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5 leading-snug">
-            Automatically rotates Kiln Motor &amp; turns OFF Kiln Heater when temp ≥ <strong className="text-orange-600 dark:text-orange-400 font-semibold">35.0°C</strong>, and stops rotation when temp falls below <strong className="text-orange-600 dark:text-orange-400 font-semibold">35.0°C</strong>.
+            Automatically rotates Kiln Motor &amp; turns OFF Kiln Heater / Cooler when temp ≥ <strong className="text-orange-600 dark:text-orange-400 font-semibold">33.0°C</strong>, and stops rotation when temp falls below <strong className="text-orange-600 dark:text-orange-400 font-semibold">33.0°C</strong>.
           </p>
         </div>
       </div>
@@ -108,7 +108,7 @@ export default function KilnAutoTriggerCard({ items }) {
             Target
           </span>
           <span className="text-sm sm:text-base font-extrabold text-orange-600 dark:text-orange-400">
-            35.0°C
+            33.0°C
           </span>
         </div>
 
