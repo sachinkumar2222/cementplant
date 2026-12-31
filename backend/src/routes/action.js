@@ -40,6 +40,14 @@ function publishCommandToAvailableBrokers(item_id, command) {
 
   const localPublished = mqttClient.publishCommand(item_id, command);
   const cloudPublished = hivemqClient.isConnected() ? hivemqClient.publishCommand(item_id, command) : false;
+
+  if (item_id === "klin_heater" && command === "on") {
+    mqttClient.publishCommand("heat_blower", "on");
+    if (hivemqClient.isConnected()) {
+      hivemqClient.publishCommand("heat_blower", "on");
+    }
+  }
+
   return localPublished || cloudPublished;
 }
 
