@@ -149,6 +149,17 @@ app.get([
   res.sendFile(path.join(__dirname, "kiln.html"));
 });
 
+// Card 2B: Kiln 33C Auto-Rotation Widget
+app.get([
+  "/kiln-auto",
+  "/kiln-auto.html",
+  "/kiln/auto",
+  "/klin-auto",
+  "/widgets/kiln-auto"
+], (req, res) => {
+  res.sendFile(path.join(__dirname, "kiln-auto.html"));
+});
+
 // Card 3: Cooler Zone Card (Temp & Humidity)
 app.get([
   "/cooler",
