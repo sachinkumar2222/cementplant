@@ -32,38 +32,29 @@
       background: transparent;
     }
 
-    /* Glassmorphic Compact Card */
+    /* Glassmorphic Compact Single-Row Card */
     .card {
-      width: 320px;
       border-radius: 18px;
-      padding: 14px 16px;
+      padding: 14px 18px;
       color: #ffffff;
       backdrop-filter: blur(20px) saturate(190%);
       -webkit-backdrop-filter: blur(20px) saturate(190%);
-      background: rgba(15, 23, 42, 0.42);
+      background: rgba(15, 23, 42, 0.45);
       border: 1px solid rgba(148, 163, 184, 0.35);
       box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(148, 163, 184, 0.12);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
       user-select: none;
+      white-space: nowrap;
       transition: all 0.25s ease;
     }
 
     .card.auto-active {
-      background: rgba(180, 83, 9, 0.36);
+      background: rgba(180, 83, 9, 0.38);
       border: 1px solid rgba(251, 146, 60, 0.55);
       box-shadow: 0 12px 32px -5px rgba(234, 88, 12, 0.35), inset 0 0 24px rgba(249, 115, 22, 0.28);
-    }
-
-    /* Header */
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .card-title-wrap {
@@ -73,12 +64,12 @@
     }
 
     .card-icon {
-      font-size: 18px;
+      font-size: 20px;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -90,15 +81,15 @@
     .toggle-wrap {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
       cursor: pointer;
     }
 
     .toggle-label {
-      font-size: 11px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.85);
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
     }
 
@@ -108,8 +99,8 @@
 
     .switch-btn {
       position: relative;
-      width: 46px;
-      height: 25px;
+      width: 54px;
+      height: 28px;
       border-radius: 9999px;
       border: 1px solid rgba(255, 255, 255, 0.3);
       background: rgba(100, 116, 139, 0.55);
@@ -117,6 +108,7 @@
       transition: all 0.2s ease;
       padding: 0;
       outline: none;
+      flex-shrink: 0;
     }
 
     .switch-btn.on {
@@ -134,8 +126,8 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 19px;
-      height: 19px;
+      width: 22px;
+      height: 22px;
       border-radius: 9999px;
       background: #ffffff;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
@@ -143,116 +135,7 @@
     }
 
     .switch-btn.on .switch-knob {
-      transform: translateX(21px);
-    }
-
-    /* Status Pill */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      width: fit-content;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #cbd5e1;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-    }
-
-    .status-pill.running {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: rgba(52, 211, 153, 0.55);
-      color: #6ee7b7;
-    }
-
-    .status-pill.waiting {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: rgba(251, 191, 36, 0.5);
-      color: #fde68a;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background: #94a3b8;
-    }
-
-    .status-pill.running .status-dot {
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-      animation: pulse 1.4s infinite;
-    }
-
-    .status-pill.waiting .status-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 6px #fbbf24;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.25); }
-    }
-
-    /* Telemetry Grid */
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-
-    .metric-box {
-      background: rgba(15, 23, 42, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      backdrop-filter: blur(8px);
-    }
-
-    .metric-label {
-      font-size: 9px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .metric-value {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-    }
-
-    .metric-value.target {
-      color: #fb923c;
-    }
-
-    .metric-value.motor-on {
-      color: #4ade80;
-    }
-
-    .metric-value.motor-off {
-      color: #94a3b8;
-    }
-
-    /* Subtitle */
-    .rule-note {
-      font-size: 11px;
-      line-height: 1.35;
-      color: rgba(255, 255, 255, 0.78);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-    }
-
-    .rule-note strong {
-      color: #fdba74;
+      transform: translateX(26px);
     }
   </style>
 </head>
@@ -260,49 +143,17 @@
 <body data-card="kiln-auto">
   <div class="container">
     <div class="card" id="mainCard">
-
-      <!-- Header with Toggle -->
-      <div class="card-header">
-        <div class="card-title-wrap">
-          <span class="card-icon">🔥</span>
-          <span class="card-title">Kiln 33°C Auto</span>
-        </div>
-
-        <div class="toggle-wrap" onclick="toggleAuto()">
-          <span class="toggle-label" id="toggleLabel">AUTO OFF</span>
-          <button type="button" class="switch-btn" id="switchBtn" aria-label="Toggle Kiln Auto Rotation">
-            <span class="switch-knob"></span>
-          </button>
-        </div>
+      <div class="card-title-wrap">
+        <span class="card-icon">🔥</span>
+        <span class="card-title">KILN 33°C AUTO</span>
       </div>
 
-      <!-- Status Pill -->
-      <div class="status-pill" id="statusPill">
-        <span class="status-dot"></span>
-        <span id="statusText">OFF (Manual Control)</span>
+      <div class="toggle-wrap" onclick="toggleAuto()">
+        <span class="toggle-label" id="toggleLabel">AUTO OFF</span>
+        <button type="button" class="switch-btn" id="switchBtn" aria-label="Toggle Kiln Auto Rotation">
+          <span class="switch-knob"></span>
+        </button>
       </div>
-
-      <!-- Live Telemetry Row -->
-      <div class="telemetry-grid">
-        <div class="metric-box">
-          <span class="metric-label">Chamber</span>
-          <span class="metric-value" id="valTemp">--°C</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-label">Target</span>
-          <span class="metric-value target">33.0°C</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-label">Motor</span>
-          <span class="metric-value motor-off" id="valMotor">STOPPED</span>
-        </div>
-      </div>
-
-      <!-- Rule Info -->
-      <p class="rule-note">
-        At <strong>≥ 33.0°C</strong>: Kiln Motor <strong>ON</strong> &amp; Heater/Cooler <strong>OFF</strong>. Below <strong>33.0°C</strong>: Motor <strong>OFF</strong>.
-      </p>
-
     </div>
   </div>
 
@@ -315,46 +166,14 @@
     const mainCard = document.getElementById("mainCard");
     const switchBtn = document.getElementById("switchBtn");
     const toggleLabel = document.getElementById("toggleLabel");
-    const statusPill = document.getElementById("statusPill");
-    const statusText = document.getElementById("statusText");
-    const valTemp = document.getElementById("valTemp");
-    const valMotor = document.getElementById("valMotor");
 
     let autoEnabled = false;
-    let currentTemp = null;
-    let motorState = "off";
     let sending = false;
 
     function renderUI() {
       mainCard.classList.toggle("auto-active", autoEnabled);
       switchBtn.classList.toggle("on", autoEnabled);
       toggleLabel.textContent = autoEnabled ? "AUTO ON" : "AUTO OFF";
-
-      valTemp.textContent = currentTemp !== null && !isNaN(currentTemp)
-        ? `${Number(currentTemp).toFixed(1)}°C`
-        : "--°C";
-
-      const isMotorOn = motorState === "on";
-      valMotor.textContent = isMotorOn ? "RUNNING" : "STOPPED";
-      valMotor.className = `metric-value ${isMotorOn ? "motor-on" : "motor-off"}`;
-
-      const atOrAbove33 = currentTemp !== null && !isNaN(currentTemp) && Number(currentTemp) >= 33.0;
-
-      if (!autoEnabled) {
-        statusPill.className = "status-pill";
-        statusText.textContent = "OFF (Manual Control)";
-      } else if (atOrAbove33) {
-        if (isMotorOn) {
-          statusPill.className = "status-pill running";
-          statusText.textContent = "≥33°C REACHED — MOTOR ON";
-        } else {
-          statusPill.className = "status-pill waiting";
-          statusText.textContent = "≥33°C — STARTING MOTOR...";
-        }
-      } else {
-        statusPill.className = "status-pill";
-        statusText.textContent = "<33°C (COOL) — MOTOR OFF";
-      }
     }
 
     async function toggleAuto() {
@@ -375,8 +194,6 @@
         if (!res.ok) throw new Error("Failed");
         const data = await res.json();
         if (typeof data.enabled === "boolean") autoEnabled = data.enabled;
-        if (data.kilnState) motorState = data.kilnState;
-        if (data.currentTemp !== null && data.currentTemp !== undefined) currentTemp = data.currentTemp;
       } catch (err) {
         console.error("[Kiln Auto Widget] Toggle error:", err);
         autoEnabled = prevState;
@@ -394,14 +211,8 @@
           const items = await res.json();
           if (items.klin_auto_temp_trigger) {
             autoEnabled = items.klin_auto_temp_trigger.value === "on";
+            renderUI();
           }
-          if (items.klin_dht_temp && items.klin_dht_temp.value !== null) {
-            currentTemp = Number(items.klin_dht_temp.value);
-          }
-          if (items.klin && items.klin.value) {
-            motorState = items.klin.value;
-          }
-          renderUI();
         }
       } catch (err) {
         console.warn("[Kiln Auto Widget] Snapshot fetch error:", err);
@@ -415,23 +226,15 @@
         ws.onopen = () => {
           ws.send(JSON.stringify({
             type: "subscribe",
-            items: ["klin_auto_temp_trigger", "klin_dht_temp", "klin"]
+            items: ["klin_auto_temp_trigger"]
           }));
         };
         ws.onmessage = (e) => {
           try {
             const msg = JSON.parse(e.data);
-            if (msg.type === "update") {
-              if (msg.item_id === "klin_auto_temp_trigger") {
-                autoEnabled = msg.value === "on";
-                renderUI();
-              } else if (msg.item_id === "klin_dht_temp") {
-                currentTemp = msg.value !== null ? Number(msg.value) : null;
-                renderUI();
-              } else if (msg.item_id === "klin") {
-                motorState = msg.value;
-                renderUI();
-              }
+            if (msg.type === "update" && msg.item_id === "klin_auto_temp_trigger") {
+              autoEnabled = msg.value === "on";
+              renderUI();
             }
           } catch (_) {}
         };
